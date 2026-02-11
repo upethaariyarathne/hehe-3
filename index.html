@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffe6f0, #ffb3ba); /* Soft pink gradient */
+            color: #d63384; /* Romantic red */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Cute illustrations: Hearts, sparkles, stars */
+        .illustration {
+            position: absolute;
+            pointer-events: none;
+            animation: float 3s ease-in-out infinite;
+        }
+        .heart {
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            position: relative;
+            transform: rotate(-45deg);
+            border-radius: 20px 20px 0 0;
+        }
+        .heart::before, .heart::after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            border-radius: 20px 20px 0 0;
+            position: absolute;
+        }
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+        .heart::after {
+            left: 10px;
+            top: 0;
+        }
+        .sparkle {
+            width: 10px;
+            height: 10px;
+            background: #ffd700;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: sparkle 2s ease-in-out infinite alternate;
+        }
+        .star {
+            width: 15px;
+            height: 15px;
+            background: #ffb6c1;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes sparkle {
+            0% { opacity: 0.5; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Main content container */
+        .container {
+            text-align: center;
+            z-index: 10;
+            transition: opacity 0.5s ease;
+        }
+        .question {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        button {
+            font-size: 1.5rem;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .yes-btn {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            font-weight: bold;
+        }
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        .no-btn {
+            background: linear-gradient(45deg, #ffb6c1, #ff69b4);
+            color: white;
+            position: relative;
+            transition: none; /* Disable default transition for random movement */
+        }
+
+        /* Celebration screen */
+        .celebration {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 20;
+        }
+        .celebration h1 {
+            font-size: 3rem;
+            color: #ff1493;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .firework {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            border-radius: 50%;
+            animation: explode 2s ease-out forwards;
+        }
+        .firework.heart {
+            transform: rotate(-45deg);
+            border-radius: 20px 20px 0 0;
+        }
+        .firework.heart::before, .firework.heart::after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            border-radius: 20px 20px 0 0;
+            position: absolute;
+        }
+        .firework.heart::before {
+            top: -10px;
+            left: 0;
+        }
+        .firework.heart::after {
+            left: 10px;
+            top: 0;
+        }
+        @keyframes explode {
+            0% { transform: scale(0) rotate(0deg); opacity: 1; }
+            50% { transform: scale(1.5) rotate(180deg); opacity: 0.8; }
+            100% { transform: scale(0) rotate(360deg); opacity: 0; }
+        }
+
+        /* Hide original content on celebration */
+        .hidden { opacity: 0; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <!-- Cute background illustrations -->
+    <div class="illustration heart" style="top: 10%; left: 10%;"></div>
+    <div class="illustration sparkle" style="top: 20%; right: 15%;"></div>
+    <div class="illustration star" style="bottom: 15%; left: 20%;"></div>
+    <div class="illustration heart" style="top: 30%; right: 10%;"></div>
+    <div class="illustration sparkle" style="bottom: 25%; right: 20%;"></div>
+
+    <!-- Main content -->
+    <div class="container" id="main-content">
+        <h1 class="question">Will you be cringe for once and be my valentine? ❤️</h1>
+        <div class="buttons">
+            <button class="yes-btn" id="yes-btn">YES</button>
+            <button class="no-btn" id="no-btn">NO</button>
+        </div>
+    </div>
+
+    <!-- Celebration screen -->
+    <div class="celebration" id="celebration">
+        <h1>Yayyyyy! High Five!!!!</h1>
+        <!-- Fireworks hearts will be added here via JS -->
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const mainContent = document.getElementById('main-content');
+        const celebration = document.getElementById('celebration');
+
+        // NO button: Move randomly on hover
+        noBtn.addEventListener('mouseover', () => {
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+        });
+
+        // YES button: Trigger celebration
+        yesBtn.addEventListener('click', () => {
+            mainContent.classList.add('hidden');
+            celebration.style.display = 'block';
+
+            // Create fireworks: 20 flying hearts
+            for (let i = 0; i < 20; i++) {
+                const firework = document.createElement('div');
+                firework.classList.add('firework', 'heart');
+                firework.style.left = '50%';
+                firework.style.top = '50%';
+                firework.style.animationDelay = `${i * 0.1}s`;
+                celebration.appendChild(firework);
+
+                // Remove after animation
+                setTimeout(() => firework.remove(), 2000);
+            }
+        });
+    </script>
+</body>
+</html>
